@@ -1,0 +1,66 @@
+# Sample output — generated with:
+#   python3 probe.py https://example.com
+# (run on 2026-12-26; live results vary by target and time)
+
+==========================================================================
+  HTTP Endpoint Security Probe  v1.0.0
+  Target     : https://example.com
+  Scanned    : 2026-12-26 07:45:40 UTC
+  Response   : HTTP 200 OK  |  33.5 ms  |  577 bytes read
+  Server     : cloudflare
+  Content    : text/html; charset=utf-8
+  TLS        : TLSv1.3  |  TLS_AES_256_GCM_SHA384  |  cert expires in 58d
+==========================================================================
+
+  SECURITY HEADERS  (0/8 present)
+  ------------------------------------------------------------------------
+   [!!]  Strict-Transport-Security      missing  -> Add 'Strict-Transport-Security: max-age=31536000; includeSubDomains' on HTTPS responses.
+   [!!]  Content-Security-Policy        missing  -> Add a restrictive Content-Security-Policy (start with default-src 'self').
+   [!!]  X-Content-Type-Options         missing  -> Add 'X-Content-Type-Options: nosniff'.
+   [!!]  X-Frame-Options                missing  -> Add 'X-Frame-Options: DENY' (or SAMEORIGIN) and/or CSP frame-ancestors.
+   [!!]  Referrer-Policy                missing  -> Add 'Referrer-Policy: strict-origin-when-cross-origin' (or no-referrer).
+   [!!]  Permissions-Policy             missing  -> Add a Permissions-Policy that disables unused browser features (camera, microphone, geolocation...).
+   [!!]  Cross-Origin-Opener-Policy     missing  -> Add 'Cross-Origin-Opener-Policy: same-origin'.
+  [ -- ] X-XSS-Protection               not set (deprecated header)
+
+  RATE-LIMIT BURST
+  ------------------------------------------------------------------------
+  Requests     : 20 GET requests, 4 concurrent, finished in 0.17s
+  Status codes : 200 x 20
+  Latency      : avg 32.6 ms  |  max 37.6 ms
+  Throttling   : NOT OBSERVED during this burst
+
+  FINDINGS  (Hardening score: 48/100)
+  ------------------------------------------------------------------------
+  [HIGH  ] Missing security header: Strict-Transport-Security
+           The response did not include the Strict-Transport-Security header.
+           Fix: Add 'Strict-Transport-Security: max-age=31536000; includeSubDomains' on HTTPS responses.
+  [MEDIUM] Missing security header: Content-Security-Policy
+           The response did not include the Content-Security-Policy header.
+           Fix: Add a restrictive Content-Security-Policy (start with default-src 'self').
+  [MEDIUM] Missing security header: X-Content-Type-Options
+           The response did not include the X-Content-Type-Options header.
+           Fix: Add 'X-Content-Type-Options: nosniff'.
+  [MEDIUM] Missing security header: X-Frame-Options
+           The response did not include the X-Frame-Options header.
+           Fix: Add 'X-Frame-Options: DENY' (or SAMEORIGIN) and/or CSP frame-ancestors.
+  [MEDIUM] No rate limiting observed during the burst test
+           20 rapid requests in 0.17s returned no 429/503 response (status counts: 200 x 20).
+           Fix: Apply per-IP and per-account rate limits on sensitive endpoints (login, OTP, password reset, search) at the edge or application layer.
+  [LOW   ] Missing security header: Cross-Origin-Opener-Policy
+           The response did not include the Cross-Origin-Opener-Policy header.
+           Fix: Add 'Cross-Origin-Opener-Policy: same-origin'.
+  [LOW   ] Missing security header: Permissions-Policy
+           The response did not include the Permissions-Policy header.
+           Fix: Add a Permissions-Policy that disables unused browser features (camera, microphone, geolocation...).
+  [LOW   ] Missing security header: Referrer-Policy
+           The response did not include the Referrer-Policy header.
+           Fix: Add 'Referrer-Policy: strict-origin-when-cross-origin' (or no-referrer).
+  [INFO  ] Server banner present: cloudflare
+           Informational — no version string detected.
+
+  Summary: high: 1  |  medium: 4  |  low: 3  |  info: 1  |  ok: 0
+
+  Authorised testing only. The score is a heuristic hardening indicator,
+  not a formal audit. Rate-limit results depend on endpoint and scope.
+==========================================================================

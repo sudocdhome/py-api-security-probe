@@ -1,0 +1,5 @@
+# No third-party packages are required.
+#
+# probe.py uses only the Python 3 standard library (Python 3.8+).
+# This file is kept so `pip install -r requirements.txt` and dependency
+# tooling work out of the box — there is nothing to install.
